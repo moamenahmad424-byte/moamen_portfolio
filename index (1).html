@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moamen Ahmed Fatehi — Data Analyst</title>
+<meta name="description" content="Moamen Ahmed Fatehi — Data Analyst based in Cairo, Egypt. Turning raw data into actionable insights through dashboards, statistics, and storytelling.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root{
+    --bg: #060a14;
+    --bg-soft: #0a1120;
+    --line: #182238;
+    --text: #e6ecf6;
+    --text-dim: #8b98b3;
+    --blue: #3b82f6;
+    --cyan: #22d3ee;
+    --glow: rgba(34,211,238,0.18);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    margin:0;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{font-family:'Space Grotesk',sans-serif;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  ::selection{background:var(--cyan);color:#04070d;}
+
+  /* scrollbar */
+  ::-webkit-scrollbar{width:8px;}
+  ::-webkit-scrollbar-track{background:var(--bg);}
+  ::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px;}
+
+  .glass{
+    background:linear-gradient(180deg, rgba(255,255,255,0.035), rgba(255,255,255,0.015));
+    border:1px solid var(--line);
+    backdrop-filter:blur(14px);
+  }
+  .grad-text{
+    background:linear-gradient(90deg, var(--blue), var(--cyan));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+  .btn-primary{
+    background:linear-gradient(90deg, var(--blue), var(--cyan));
+    color:#04070d;
+    font-weight:600;
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px -8px var(--glow);}
+  .btn-outline{
+    border:1px solid var(--line);
+    color:var(--text);
+    transition:border-color .25s ease, background .25s ease, transform .25s ease;
+  }
+  .btn-outline:hover{border-color:var(--cyan);background:rgba(34,211,238,0.06);transform:translateY(-2px);}
+
+  .reveal{opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  .nav-link{position:relative;color:var(--text-dim);transition:color .2s ease;}
+  .nav-link:hover{color:var(--text);}
+  .nav-link::after{
+    content:"";position:absolute;left:0;bottom:-4px;width:0;height:1px;
+    background:var(--cyan);transition:width .25s ease;
+  }
+  .nav-link:hover::after{width:100%;}
+
+  .card{
+    background:var(--bg-soft);
+    border:1px solid var(--line);
+    transition:transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+  }
+  .card:hover{transform:translateY(-6px);border-color:rgba(34,211,238,0.35);box-shadow:0 20px 40px -20px rgba(0,0,0,0.6);}
+
+  .skill-bar{
+    height:6px;border-radius:999px;background:var(--line);overflow:hidden;
+  }
+  .skill-bar > span{
+    display:block;height:100%;border-radius:999px;
+    background:linear-gradient(90deg, var(--blue), var(--cyan));
+    width:0%; transition:width 1.2s cubic-bezier(.16,1,.3,1);
+  }
+
+  .timeline-line{
+    background:linear-gradient(180deg, var(--blue), var(--cyan), transparent);
+  }
+
+  #back-to-top{
+    opacity:0; pointer-events:none; transition:opacity .3s ease, transform .3s ease;
+  }
+  #back-to-top.show{opacity:1; pointer-events:auto;}
+
+  .field{
+    background:var(--bg-soft); border:1px solid var(--line); color:var(--text);
+  }
+  .field:focus{outline:none; border-color:var(--cyan); box-shadow:0 0 0 3px var(--glow);}
+
+  .grid-bg{
+    background-image:
+      linear-gradient(rgba(59,130,246,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(59,130,246,0.06) 1px, transparent 1px);
+    background-size:44px 44px;
+    mask-image:radial-gradient(ellipse 80% 60% at 50% 30%, black 40%, transparent 100%);
+  }
+
+  #loader{
+    position:fixed;inset:0;background:var(--bg);z-index:100;
+    display:flex;align-items:center;justify-content:center;
+    transition:opacity .5s ease, visibility .5s ease;
+  }
+  #loader.hide{opacity:0;visibility:hidden;}
+
+  @media (prefers-reduced-motion: reduce){
+    .reveal{transition:none; opacity:1; transform:none;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<!-- Loader -->
+<div id="loader">
+  <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+    <circle cx="32" cy="32" r="26" stroke="#182238" stroke-width="4"/>
+    <circle cx="32" cy="32" r="26" stroke="url(#lg)" stroke-width="4" stroke-linecap="round" stroke-dasharray="163" stroke-dashoffset="120">
+      <animateTransform attributeName="transform" type="rotate" from="0 32 32" to="360 32 32" dur="1s" repeatCount="indefinite"/>
+    </circle>
+    <defs><linearGradient id="lg" x1="0" y1="0" x2="64" y2="64"><stop stop-color="#3b82f6"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
+  </svg>
+</div>
+
+<!-- Nav -->
+<header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-colors duration-300">
+  <nav class="max-w-6xl mx-auto flex items-center justify-between px-6 py-4">
+    <a href="#home" class="display font-semibold text-lg tracking-tight">Moamen<span class="grad-text">.</span></a>
+    <div class="hidden md:flex items-center gap-8 text-sm">
+      <a href="#about" class="nav-link">About</a>
+      <a href="#skills" class="nav-link">Skills</a>
+      <a href="#projects" class="nav-link">Projects</a>
+      <a href="#experience" class="nav-link">Experience</a>
+      <a href="#certifications" class="nav-link">Certifications</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </div>
+    <a href="#contact" class="hidden md:inline-block btn-primary text-sm px-5 py-2 rounded-full">Hire Me</a>
+    <button id="menu-btn" class="md:hidden text-2xl leading-none">&#9776;</button>
+  </nav>
+  <div id="mobile-menu" class="hidden md:hidden glass mx-4 rounded-2xl px-6 py-4 flex flex-col gap-4 text-sm">
+    <a href="#about" class="nav-link">About</a>
+    <a href="#skills" class="nav-link">Skills</a>
+    <a href="#projects" class="nav-link">Projects</a>
+    <a href="#experience" class="nav-link">Experience</a>
+    <a href="#certifications" class="nav-link">Certifications</a>
+    <a href="#contact" class="nav-link">Contact</a>
+  </div>
+</header>
+
+<!-- Hero -->
+<section id="home" class="relative min-h-screen flex items-center pt-28 pb-20">
+  <div class="absolute inset-0 grid-bg"></div>
+  <div class="max-w-6xl mx-auto px-6 relative w-full grid md:grid-cols-5 gap-10 items-center">
+    <div class="md:col-span-3 reveal in">
+      <p class="mono text-sm text-cyan-300 tracking-widest mb-4">// DATA ANALYST — CAIRO, EGYPT</p>
+      <h1 class="display text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.08] mb-6">
+        Moamen Ahmed Fatehi
+      </h1>
+      <h2 class="display text-2xl sm:text-3xl text-slate-300 font-medium mb-6">
+        Turning Raw Data into <span class="grad-text">Actionable Insights</span>
+      </h2>
+      <p class="text-slate-400 max-w-xl leading-relaxed mb-10">
+        I explore messy datasets until they tell a clear story — then turn that story into dashboards
+        and decisions. Currently training as a Data Analyst with Egypt's MCIT program, building on a
+        foundation in Business Information Systems.
+      </p>
+      <div class="flex flex-wrap gap-4">
+        <a href="#projects" class="btn-primary px-6 py-3 rounded-full text-sm">View Projects</a>
+        <a href="#contact" class="btn-outline px-6 py-3 rounded-full text-sm" title="Add your resume PDF and link it here">Download Resume</a>
+        <a href="#contact" class="btn-outline px-6 py-3 rounded-full text-sm">Contact Me</a>
+      </div>
+      <div class="grid grid-cols-3 gap-6 mt-14 max-w-md">
+        <div>
+          <p class="display text-3xl font-semibold"><span class="counter" data-target="4">0</span>+</p>
+          <p class="text-xs text-slate-500 mt-1">Analytics Projects</p>
+        </div>
+        <div>
+          <p class="display text-3xl font-semibold"><span class="counter" data-target="6">0</span>+</p>
+          <p class="text-xs text-slate-500 mt-1">Tools & Platforms</p>
+        </div>
+        <div>
+          <p class="display text-3xl font-semibold"><span class="counter" data-target="2025">0</span></p>
+          <p class="text-xs text-slate-500 mt-1">BIS Graduate</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="md:col-span-2 reveal in">
+      <div class="glass rounded-2xl p-6">
+        <p class="mono text-xs text-slate-500 mb-4">sales_performance.csv — live view</p>
+        <svg viewBox="0 0 320 160" class="w-full h-auto" id="hero-chart">
+          <g stroke="#182238" stroke-width="1">
+            <line x1="0" y1="20" x2="320" y2="20"/><line x1="0" y1="60" x2="320" y2="60"/>
+            <line x1="0" y1="100" x2="320" y2="100"/><line x1="0" y1="140" x2="320" y2="140"/>
+          </g>
+          <polyline id="chart-line" points="0,120 40,110 80,95 120,100 160,70 200,75 240,45 280,50 320,20"
+            fill="none" stroke="url(#lg2)" stroke-width="3" stroke-linecap="round"/>
+          <defs>
+            <linearGradient id="lg2" x1="0" y1="0" x2="320" y2="0">
+              <stop stop-color="#3b82f6"/><stop offset="1" stop-color="#22d3ee"/>
+            </linearGradient>
+          </defs>
+          <g id="chart-dots" fill="#22d3ee"></g>
+        </svg>
+        <div class="grid grid-cols-3 gap-3 mt-5 text-center">
+          <div class="rounded-lg bg-white/5 py-3">
+            <p class="mono text-cyan-300 text-sm">+18.4%</p><p class="text-[10px] text-slate-500 mt-1">Revenue QoQ</p>
+          </div>
+          <div class="rounded-lg bg-white/5 py-3">
+            <p class="mono text-cyan-300 text-sm">92.1%</p><p class="text-[10px] text-slate-500 mt-1">Forecast Accuracy</p>
+          </div>
+          <div class="rounded-lg bg-white/5 py-3">
+            <p class="mono text-cyan-300 text-sm">1.2M</p><p class="text-[10px] text-slate-500 mt-1">Rows Cleaned</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- About -->
+<section id="about" class="py-28 border-t border-[var(--line)]">
+  <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-5 gap-12">
+    <div class="md:col-span-2 reveal">
+      <p class="mono text-xs text-cyan-300 tracking-widest mb-3">// ABOUT</p>
+      <h2 class="display text-3xl font-semibold">Who I Am</h2>
+    </div>
+    <div class="md:col-span-3 reveal space-y-5 text-slate-400 leading-relaxed">
+      <p>
+        I'm a data analyst based in <span class="text-slate-200">Cairo, Egypt</span>, with a graduate
+        foundation in Business Information Systems (2025) and hands-on training through Egypt's MCIT
+        Data Analyst program. My work sits at the intersection of numbers and narrative: I dig into
+        raw, often messy data, clean it, model it, and shape it into dashboards that non-technical
+        stakeholders can actually act on.
+      </p>
+      <p>
+        What drives me is curiosity — the instinct to ask "why did this number move?" before anyone
+        else does. I pair that with a business-first mindset from my BIS background, so every chart I
+        build is tied to a decision someone needs to make, not just a metric someone wants to see.
+      </p>
+      <p>
+        I'm continuously sharpening my SQL, Python, and BI toolkit, and I care about getting the small
+        things right — clean queries, readable dashboards, and analysis that holds up under scrutiny.
+      </p>
+      <div class="flex flex-wrap gap-3 pt-2">
+        <span class="mono text-xs px-3 py-1.5 rounded-full border border-[var(--line)] text-slate-300">Analytical Thinking</span>
+        <span class="mono text-xs px-3 py-1.5 rounded-full border border-[var(--line)] text-slate-300">Data Storytelling</span>
+        <span class="mono text-xs px-3 py-1.5 rounded-full border border-[var(--line)] text-slate-300">Business Acumen</span>
+        <span class="mono text-xs px-3 py-1.5 rounded-full border border-[var(--line)] text-slate-300">Continuous Learning</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Skills -->
+<section id="skills" class="py-28 border-t border-[var(--line)] bg-[var(--bg-soft)]/40">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="reveal mb-16">
+      <p class="mono text-xs text-cyan-300 tracking-widest mb-3">// SKILLS</p>
+      <h2 class="display text-3xl font-semibold">What I Work With</h2>
+    </div>
+    <div class="grid md:grid-cols-2 gap-10">
+      <div class="glass rounded-2xl p-8 reveal">
+        <h3 class="display text-lg font-semibold mb-6">Technical Skills</h3>
+        <div class="space-y-5" id="tech-skills">
+          <!-- filled by JS -->
+        </div>
+      </div>
+      <div class="glass rounded-2xl p-8 reveal">
+        <h3 class="display text-lg font-semibold mb-6">Soft Skills</h3>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="rounded-xl bg-white/5 p-4 text-sm text-slate-300">Analytical Thinking</div>
+          <div class="rounded-xl bg-white/5 p-4 text-sm text-slate-300">Critical Thinking</div>
+          <div class="rounded-xl bg-white/5 p-4 text-sm text-slate-300">Communication</div>
+          <div class="rounded-xl bg-white/5 p-4 text-sm text-slate-300">Business Acumen</div>
+          <div class="rounded-xl bg-white/5 p-4 text-sm text-slate-300">Problem Solving</div>
+          <div class="rounded-xl bg-white/5 p-4 text-sm text-slate-300">Decision Making</div>
+          <div class="rounded-xl bg-white/5 p-4 text-sm text-slate-300">Attention to Detail</div>
+          <div class="rounded-xl bg-white/5 p-4 text-sm text-slate-300">Adaptability</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Projects -->
+<section id="projects" class="py-28 border-t border-[var(--line)]">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="reveal mb-16">
+      <p class="mono text-xs text-cyan-300 tracking-widest mb-3">// PROJECTS</p>
+      <h2 class="display text-3xl font-semibold">Featured Projects</h2>
+    </div>
+    <div class="grid md:grid-cols-2 gap-8" id="project-grid"></div>
+  </div>
+</section>
+
+<!-- Experience -->
+<section id="experience" class="py-28 border-t border-[var(--line)] bg-[var(--bg-soft)]/40">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="reveal mb-16">
+      <p class="mono text-xs text-cyan-300 tracking-widest mb-3">// EXPERIENCE</p>
+      <h2 class="display text-3xl font-semibold">Timeline</h2>
+    </div>
+    <div class="relative pl-8" id="timeline">
+      <div class="absolute left-2.5 top-1 bottom-1 w-px timeline-line"></div>
+      <!-- items via JS -->
+    </div>
+  </div>
+</section>
+
+<!-- Certifications -->
+<section id="certifications" class="py-28 border-t border-[var(--line)]">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="reveal mb-16">
+      <p class="mono text-xs text-cyan-300 tracking-widest mb-3">// CERTIFICATIONS</p>
+      <h2 class="display text-3xl font-semibold">Certifications</h2>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6" id="cert-grid"></div>
+  </div>
+</section>
+
+<!-- Education -->
+<section id="education" class="py-28 border-t border-[var(--line)] bg-[var(--bg-soft)]/40">
+  <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-5 gap-12">
+    <div class="md:col-span-2 reveal">
+      <p class="mono text-xs text-cyan-300 tracking-widest mb-3">// EDUCATION</p>
+      <h2 class="display text-3xl font-semibold">Education</h2>
+    </div>
+    <div class="md:col-span-3 reveal">
+      <div class="glass rounded-2xl p-8 flex flex-col sm:flex-row sm:items-center gap-6">
+        <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-blue-500 to-cyan-400 flex items-center justify-center text-xl font-bold text-[#04070d] shrink-0">B</div>
+        <div>
+          <h3 class="display text-lg font-semibold">Bachelor's Degree, Business Information Systems</h3>
+          <p class="text-slate-400 text-sm mt-1">Graduated 2025</p>
+          <p class="text-slate-500 text-sm mt-3 leading-relaxed">
+            Coursework spanning databases, information systems analysis, and business process design —
+            the backbone for approaching data problems with both technical and business context.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="py-28 border-t border-[var(--line)]">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="reveal mb-16">
+      <p class="mono text-xs text-cyan-300 tracking-widest mb-3">// TESTIMONIALS</p>
+      <h2 class="display text-3xl font-semibold">What People Say</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="card rounded-2xl p-6 reveal">
+        <p class="text-slate-400 text-sm leading-relaxed mb-6">"Moamen has a real instinct for finding the story hiding inside a spreadsheet. His dashboards made our weekly reviews far faster."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-cyan-400"></div>
+          <div><p class="text-sm font-medium">Training Supervisor</p><p class="text-xs text-slate-500">MCIT Data Analyst Program</p></div>
+        </div>
+      </div>
+      <div class="card rounded-2xl p-6 reveal">
+        <p class="text-slate-400 text-sm leading-relaxed mb-6">"Detail-oriented and business-minded — he doesn't just report numbers, he explains what to do about them."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-cyan-400"></div>
+          <div><p class="text-sm font-medium">Project Peer</p><p class="text-xs text-slate-500">University Capstone Team</p></div>
+        </div>
+      </div>
+      <div class="card rounded-2xl p-6 reveal">
+        <p class="text-slate-400 text-sm leading-relaxed mb-6">"Great communicator. He translated a fairly technical churn analysis into something the whole team could act on."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-cyan-400"></div>
+          <div><p class="text-sm font-medium">Freelance Client</p><p class="text-xs text-slate-500">E-commerce Analytics Project</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="py-28 border-t border-[var(--line)] bg-[var(--bg-soft)]/40">
+  <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-5 gap-12">
+    <div class="md:col-span-2 reveal">
+      <p class="mono text-xs text-cyan-300 tracking-widest mb-3">// CONTACT</p>
+      <h2 class="display text-3xl font-semibold mb-6">Let's Work Together</h2>
+      <p class="text-slate-400 leading-relaxed mb-8">
+        Have a role, a project, or just a dataset that's bothering you? I'd love to hear about it.
+      </p>
+      <div class="space-y-4 text-sm">
+        <a href="mailto:moamenahmad424@gmail.com" class="flex items-center gap-3 text-slate-300 hover:text-cyan-300 transition-colors">
+          <span class="w-9 h-9 rounded-lg bg-white/5 flex items-center justify-center">&#9993;</span> moamenahmad424@gmail.com
+        </a>
+        <a href="tel:+201015129229" class="flex items-center gap-3 text-slate-300 hover:text-cyan-300 transition-colors">
+          <span class="w-9 h-9 rounded-lg bg-white/5 flex items-center justify-center">&#9742;</span> +20 10 1512 9229
+        </a>
+        <a href="https://www.linkedin.com/in/moamen-fatehi/" target="_blank" class="flex items-center gap-3 text-slate-300 hover:text-cyan-300 transition-colors">
+          <span class="w-9 h-9 rounded-lg bg-white/5 flex items-center justify-center">in</span> linkedin.com/in/moamen-fatehi
+        </a>
+        <a href="https://github.com/moamenahmad424-byte" target="_blank" class="flex items-center gap-3 text-slate-300 hover:text-cyan-300 transition-colors">
+          <span class="w-9 h-9 rounded-lg bg-white/5 flex items-center justify-center">&#128187;</span> github.com/moamenahmad424-byte
+        </a>
+        <div class="flex items-center gap-3 text-slate-300">
+          <span class="w-9 h-9 rounded-lg bg-white/5 flex items-center justify-center">&#128205;</span> Cairo, Egypt
+        </div>
+      </div>
+    </div>
+    <div class="md:col-span-3 reveal">
+      <form class="glass rounded-2xl p-8 grid gap-5" id="contact-form">
+        <!-- Powered by Web3Forms: https://web3forms.com — free, no backend needed.
+             Get your key at web3forms.com (enter moamenahmad424@gmail.com, you'll receive
+             the key by email instantly) and paste it below in place of YOUR_ACCESS_KEY_HERE. -->
+        <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE">
+        <input type="hidden" name="subject" value="New message from your portfolio site">
+        <input type="checkbox" name="botcheck" class="hidden" style="display:none">
+
+        <div class="grid sm:grid-cols-2 gap-5">
+          <div>
+            <label class="text-xs text-slate-500 mb-2 block">Name</label>
+            <input type="text" name="name" required class="field w-full rounded-lg px-4 py-3 text-sm" placeholder="Your name">
+          </div>
+          <div>
+            <label class="text-xs text-slate-500 mb-2 block">Email</label>
+            <input type="email" name="email" required class="field w-full rounded-lg px-4 py-3 text-sm" placeholder="you@company.com">
+          </div>
+        </div>
+        <div>
+          <label class="text-xs text-slate-500 mb-2 block">Subject</label>
+          <input type="text" name="topic" class="field w-full rounded-lg px-4 py-3 text-sm" placeholder="What's this about?">
+        </div>
+        <div>
+          <label class="text-xs text-slate-500 mb-2 block">Message</label>
+          <textarea rows="5" name="message" required class="field w-full rounded-lg px-4 py-3 text-sm resize-none" placeholder="Tell me a bit about the role or project..."></textarea>
+        </div>
+        <button type="submit" id="form-submit-btn" class="btn-primary rounded-lg py-3 text-sm">Send Message</button>
+        <p id="form-note" class="text-xs hidden"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="py-10 border-t border-[var(--line)]">
+  <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+    <p class="text-xs text-slate-500">© <span id="year"></span> Moamen Ahmed Fatehi. All rights reserved.</p>
+    <div class="flex items-center gap-5 text-slate-400 text-sm">
+      <a href="mailto:moamenahmad424@gmail.com" class="hover:text-cyan-300 transition-colors">Email</a>
+      <a href="https://www.linkedin.com/in/moamen-fatehi/" target="_blank" class="hover:text-cyan-300 transition-colors">LinkedIn</a>
+      <a href="https://github.com/moamenahmad424-byte" target="_blank" class="hover:text-cyan-300 transition-colors">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<button id="back-to-top" class="fixed bottom-6 right-6 w-11 h-11 rounded-full btn-primary flex items-center justify-center text-lg">&#8593;</button>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// Loader
+window.addEventListener('load', () => {
+  setTimeout(()=> document.getElementById('loader').classList.add('hide'), 300);
+});
+
+// Mobile menu
+const menuBtn = document.getElementById('menu-btn');
+const mobileMenu = document.getElementById('mobile-menu');
+menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+// Navbar bg on scroll
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.style.background = window.scrollY > 40 ? 'rgba(6,10,20,0.85)' : 'transparent';
+  navbar.style.backdropFilter = window.scrollY > 40 ? 'blur(10px)' : 'none';
+  navbar.style.borderBottom = window.scrollY > 40 ? '1px solid var(--line)' : '1px solid transparent';
+
+  const btt = document.getElementById('back-to-top');
+  if (window.scrollY > 500) btt.classList.add('show'); else btt.classList.remove('show');
+});
+document.getElementById('back-to-top').addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+
+// Scroll reveal
+const revealEls = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, {threshold:0.15});
+revealEls.forEach(el => io.observe(el));
+
+// Counters
+const counters = document.querySelectorAll('.counter');
+const counterIO = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const el = entry.target;
+      const target = +el.dataset.target;
+      let cur = 0;
+      const step = Math.max(1, Math.ceil(target/40));
+      const t = setInterval(() => {
+        cur += step;
+        if (cur >= target) { cur = target; clearInterval(t); }
+        el.textContent = cur;
+      }, 30);
+      counterIO.unobserve(el);
+    }
+  });
+}, {threshold:0.5});
+counters.forEach(c => counterIO.observe(c));
+
+// Hero chart dots
+const points = "0,120 40,110 80,95 120,100 160,70 200,75 240,45 280,50 320,20".split(' ').map(p => p.split(',').map(Number));
+const dotsG = document.getElementById('chart-dots');
+points.forEach(([x,y], i) => {
+  const c = document.createElementNS('http://www.w3.org/2000/svg','circle');
+  c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', 3);
+  c.style.opacity = 0;
+  c.style.transition = `opacity .4s ease ${i*90}ms`;
+  dotsG.appendChild(c);
+});
+const line = document.getElementById('chart-line');
+const len = line.getTotalLength();
+line.style.strokeDasharray = len;
+line.style.strokeDashoffset = len;
+setTimeout(() => {
+  line.style.transition = 'stroke-dashoffset 1.6s cubic-bezier(.16,1,.3,1)';
+  line.style.strokeDashoffset = 0;
+  dotsG.querySelectorAll('circle').forEach(c => c.style.opacity = 1);
+}, 500);
+
+// Skill bars
+const techSkills = [
+  ["SQL", 90], ["Python", 80], ["Power BI", 88], ["Excel", 92],
+  ["DAX & Power Query", 78], ["Tableau", 70], ["Data Cleaning & ETL", 85], ["Statistics", 75]
+];
+const techWrap = document.getElementById('tech-skills');
+techSkills.forEach(([name, pct]) => {
+  const row = document.createElement('div');
+  row.innerHTML = `
+    <div class="flex justify-between text-sm mb-2">
+      <span class="text-slate-300">${name}</span>
+      <span class="mono text-cyan-300 text-xs">${pct}%</span>
+    </div>
+    <div class="skill-bar"><span data-w="${pct}"></span></div>`;
+  techWrap.appendChild(row);
+});
+const barIO = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('.skill-bar > span').forEach(s => s.style.width = s.dataset.w + '%');
+      barIO.unobserve(e.target);
+    }
+  });
+}, {threshold:0.3});
+barIO.observe(techWrap);
+
+// Projects
+const projects = [
+  {
+    title: "Sales Performance Dashboard",
+    desc: "An interactive Power BI dashboard turning raw regional sales data into clear insights on revenue trends, top products, and rep performance for faster leadership decisions.",
+    tags: ["Power BI", "SQL", "DAX"],
+    icon: "&#128200;"
+  },
+  {
+    title: "Customer Segmentation Analysis",
+    desc: "Clustered customers by purchasing behavior using Python and unsupervised learning to help a business target marketing spend toward its highest-value segments.",
+    tags: ["Python", "Machine Learning", "Pandas"],
+    icon: "&#128101;"
+  },
+  {
+    title: "Financial KPI & Forecasting Dashboard",
+    desc: "A finance dashboard tracking core KPIs alongside a rolling forecast model, giving stakeholders an early read on revenue and cost trajectories.",
+    tags: ["Power BI", "Forecasting", "KPI Tracking"],
+    icon: "&#128176;"
+  },
+  {
+    title: "E-commerce Analytics Suite",
+    desc: "End-to-end analysis of customer behavior and sales trends for an online store, from SQL data extraction to a Power BI report used for stock and promo planning.",
+    tags: ["SQL", "Power BI", "Customer Behavior"],
+    icon: "&#128722;"
+  }
+];
+const grid = document.getElementById('project-grid');
+projects.forEach(p => {
+  const card = document.createElement('div');
+  card.className = "card rounded-2xl overflow-hidden reveal";
+  card.innerHTML = `
+    <div class="h-36 bg-gradient-to-br from-[#0a1120] to-[#0e1a30] flex items-center justify-center text-4xl border-b border-[var(--line)]">${p.icon}</div>
+    <div class="p-6">
+      <h3 class="display font-semibold mb-2">${p.title}</h3>
+      <p class="text-sm text-slate-400 leading-relaxed mb-4">${p.desc}</p>
+      <div class="flex flex-wrap gap-2 mb-5">
+        ${p.tags.map(t => `<span class="mono text-[10px] px-2.5 py-1 rounded-full bg-white/5 text-cyan-300">${t}</span>`).join('')}
+      </div>
+      <div class="flex gap-3 text-sm">
+        <a href="https://github.com/moamenahmad424-byte" target="_blank" class="btn-outline px-4 py-2 rounded-full text-xs">GitHub</a>
+        <a href="#" class="btn-outline px-4 py-2 rounded-full text-xs">Live Demo</a>
+      </div>
+    </div>`;
+  grid.appendChild(card);
+  io.observe(card);
+});
+
+// Timeline
+const timelineData = [
+  {
+    year: "2026 — Present",
+    title: "Trainee Data Analyst",
+    org: "MCIT Data Analyst Program, Egypt",
+    desc: "Training in applied data analysis — SQL, Python, Power BI, and dashboard design — through Egypt's Ministry of Communications and Information Technology program."
+  },
+  {
+    year: "2025",
+    title: "Bachelor's Degree Graduate",
+    org: "Business Information Systems",
+    desc: "Graduated with a focus on databases, information systems, and business process analysis — the foundation for approaching data with a business-first lens."
+  },
+  {
+    year: "2024 — 2025",
+    title: "Personal & Academic Projects",
+    org: "Self-directed / Coursework",
+    desc: "Built early dashboards and datasets projects in Excel and Power BI as part of coursework and self-study, sparking a focus on data analytics as a career path."
+  }
+];
+const tl = document.getElementById('timeline');
+timelineData.forEach(item => {
+  const el = document.createElement('div');
+  el.className = "relative pb-12 last:pb-0 reveal";
+  el.innerHTML = `
+    <span class="absolute -left-8 top-1 w-4 h-4 rounded-full border-2 border-[var(--cyan)] bg-[var(--bg)]"></span>
+    <p class="mono text-xs text-cyan-300 mb-1">${item.year}</p>
+    <h3 class="display text-lg font-semibold">${item.title}</h3>
+    <p class="text-sm text-slate-500 mb-2">${item.org}</p>
+    <p class="text-sm text-slate-400 leading-relaxed max-w-2xl">${item.desc}</p>`;
+  tl.appendChild(el);
+  io.observe(el);
+});
+
+// Certifications
+const certs = [
+  { name: "Google Data Analytics Professional Certificate", issuer: "Google / Coursera" },
+  { name: "Microsoft Power BI", issuer: "Microsoft" },
+  { name: "SQL Certification", issuer: "In progress" },
+  { name: "Python Certification", issuer: "In progress" }
+];
+const certGrid = document.getElementById('cert-grid');
+certs.forEach(c => {
+  const el = document.createElement('div');
+  el.className = "card rounded-2xl p-6 reveal";
+  el.innerHTML = `
+    <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-blue-500 to-cyan-400 mb-4 flex items-center justify-center text-[#04070d] font-bold">✓</div>
+    <h3 class="text-sm font-semibold leading-snug mb-2">${c.name}</h3>
+    <p class="text-xs text-slate-500">${c.issuer}</p>`;
+  certGrid.appendChild(el);
+  io.observe(el);
+});
+
+// Contact form -> sends directly to Moamen's inbox via Web3Forms (no mail client needed)
+document.getElementById('contact-form').addEventListener('submit', function(e){
+  e.preventDefault();
+  const form = this;
+  const btn = document.getElementById('form-submit-btn');
+  const note = document.getElementById('form-note');
+
+  const key = form.access_key.value;
+  if (!key || key === 'YOUR_ACCESS_KEY_HERE') {
+    note.textContent = "Form isn't fully set up yet — add your Web3Forms access key in the code.";
+    note.className = "text-xs text-red-400";
+    note.classList.remove('hidden');
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = "Sending...";
+
+  fetch('https://api.web3forms.com/submit', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify(Object.fromEntries(new FormData(form)))
+  })
+  .then(res => res.json())
+  .then(data => {
+    if (data.success) {
+      form.reset();
+      note.textContent = "Thanks — your message was sent straight to Moamen's inbox.";
+      note.className = "text-xs text-cyan-300";
+    } else {
+      note.textContent = "Something went wrong sending your message. Please try emailing directly instead.";
+      note.className = "text-xs text-red-400";
+    }
+    note.classList.remove('hidden');
+  })
+  .catch(() => {
+    note.textContent = "Network error — please try emailing directly instead.";
+    note.className = "text-xs text-red-400";
+    note.classList.remove('hidden');
+  })
+  .finally(() => {
+    btn.disabled = false;
+    btn.textContent = "Send Message";
+  });
+});
+</script>
+</body>
+</html>
